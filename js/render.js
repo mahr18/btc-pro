@@ -162,7 +162,7 @@ export function paintQuote(state) {
     goldEl.hidden = false;
     if (state.gold?.price) {
       const spread = t.last - state.gold.price;
-      goldEl.innerHTML = `الرسم والسعر الحي هنا لـ <b>PAXG</b>، رمز ذهب على بينانس، وليس سبوت وسيطك. سبوت XAUUSD ${n(formatPrice(state.gold.price, 0.01))} والفرق (PAXG − سبوت) ${n(formatPrice(spread, 0.01))}.`;
+      goldEl.innerHTML = `الرسم والسعر الحي هنا لـ <bdi>PAXG</bdi>، رمز ذهب على بينانس، وليس سبوت وسيطك. سبوت <bdi>XAUUSD</bdi> ${n(formatPrice(state.gold.price, 0.01))}، والفرق ${n(formatPrice(spread, 0.01))} (سعر <bdi>PAXG</bdi> ناقص السبوت).`;
     } else if (state.goldStatus === 'down') {
       goldEl.textContent = 'سبوت XAUUSD غير متاح الآن. المعروض هو PAXG فقط، دون فرق مخترع.';
     } else {

@@ -1,4 +1,4 @@
-const CACHE = 'rasd-v4';
+const CACHE = 'rasd-v5';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());

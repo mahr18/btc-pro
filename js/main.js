@@ -363,7 +363,7 @@ async function prefetch(current) {
 
 function openWs() {
   stream?.close();
-  state.ws = 'connecting';
+  if (state.ws !== 'live') state.ws = 'connecting';
   stream = openStream(streamList, {
     onStatus(status) {
       state.ws = status === 'poll' ? 'poll' : 'live';
