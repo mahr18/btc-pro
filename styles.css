@@ -174,7 +174,7 @@ img { max-width: 100%; }
   padding: 6px 8px 0; color: var(--muted); font-size: 12px;
 }
 .form-error { color: #ffd0d5; font-size: 13px; min-height: 1.2em; margin: 8px 0 0; }
-.help-sheet { z-index: 36; }
+.help-sheet { z-index: 40; bottom: 0; }
 .help-sheet h2 { margin: 8px 0; font-size: 20px; }
 .help-sheet p { color: var(--muted); margin: 0 0 14px; }
 .dot {
@@ -375,7 +375,7 @@ input, select {
 }
 .tabbar button[aria-pressed="true"] { color: var(--gold-2); }
 .sheet {
-  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  position: fixed; inset-inline: 0; bottom: calc(var(--tab) + env(safe-area-inset-bottom)); z-index: 30;
   background: rgba(14, 16, 22, 0.96);
   backdrop-filter: blur(20px);
   border-radius: 22px 22px 0 0;
@@ -420,7 +420,13 @@ input, select {
   .side-note { margin-top: auto; color: var(--faint); font-size: 12px; }
   .main { padding: 22px 28px 32px; }
   .top { position: static; margin: 0 0 14px; padding: 0; background: transparent; backdrop-filter: none; }
-  .tabbar, .sheet { display: none !important; }
+  .tabbar, .sheet:not(.help-sheet) { display: none !important; }
+  .help-sheet:not([hidden]) {
+    display: block !important;
+    inset-inline: auto 260px;
+    width: min(440px, 42vw);
+    bottom: 24px;
+  }
   .layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr); gap: 16px; align-items: start; }
   .chart-card { margin-top: 0; }
   #chart { height: 560px; }
