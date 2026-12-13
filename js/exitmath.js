@@ -24,8 +24,9 @@ export function buildExit({
     raw = long ? Number(orLow) : Number(orHigh);
     label = long ? 'قاع نطاق الافتتاح' : 'قمة نطاق الافتتاح';
   } else if (method === 'atr') {
+    if (String(atrK).trim() && !Number.isFinite(Number(atrK))) return { ok: false, reason: 'مضاعف ATR يجب أن يكون رقماً أكبر من صفر.' };
     const k = Number(atrK);
-    if (!(atr > 0) || !(k > 0)) return { ok: false, reason: 'ATR غير جاهز.' };
+    if (!(atr > 0) || !(k > 0)) return { ok: false, reason: 'ATR غير جاهز أو المضاعف غير صالح.' };
     raw = long ? e - k * atr : e + k * atr;
     label = `${k} × ATR`;
   } else if (method === 'pct') {

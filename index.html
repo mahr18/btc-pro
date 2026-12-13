@@ -55,7 +55,7 @@
                   <p class="eyebrow" id="market-label">جارٍ التحميل</p>
                   <div class="pair num" id="pair-label"></div>
                 </div>
-                <div class="conn"><span class="dot" id="dot"></span><span id="conn-label">يتصل</span></div>
+                <div class="conn"><span class="dot" id="dot"></span><span id="conn-label">يتصل</span><button type="button" class="icon-btn" data-action="reload" aria-label="تحديث البيانات">↻</button></div>
               </div>
               <div class="quote-top" style="align-items:flex-end">
                 <div id="px" class="px num skel-text"></div>
@@ -77,6 +77,7 @@
                 <button type="button" data-tf="1d">1ي</button>
               </div>
               <div id="chart"></div>
+              <div class="ohlc num" id="ohlc" dir="ltr" lang="en"></div>
               <div class="legend" id="legend"></div>
             </article>
           </div>
@@ -99,9 +100,15 @@
     </div>
     <nav class="tabbar" id="tabbar"></nav>
     <div id="sheet" class="sheet" hidden></div>
+    <div id="help" class="sheet help-sheet" hidden>
+      <div class="grab"></div>
+      <h2 id="help-title"></h2>
+      <p id="help-body"></p>
+      <button type="button" class="btn-ghost" data-action="close-help">إغلاق</button>
+    </div>
   </div>
   <div id="toasts"></div>
   <script src="vendor/lightweight-charts.standalone.production.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

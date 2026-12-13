@@ -2,6 +2,8 @@ import { floorToStep } from './format.js';
 import { todayKey } from './store.js';
 
 export function sizePosition({ account, riskPct, entry, stop, bufferPct, maxPositionPct, step, minNotional }) {
+  if (String(account).trim() && !Number.isFinite(Number(account))) return { ok: false, reason: 'حجم الحساب يجب أن يكون رقماً.' };
+  if (String(riskPct).trim() && !Number.isFinite(Number(riskPct))) return { ok: false, reason: 'نسبة المخاطرة يجب أن تكون رقماً.' };
   const acct = Number(account);
   const rp = Number(riskPct);
   const e = Number(entry);

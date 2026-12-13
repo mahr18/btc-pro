@@ -4,6 +4,68 @@ import { directionWord, rulesParagraphs, TF_AR } from './analysis.js';
 import { SETUP_LABEL } from './scanner.js';
 import { formatAdaptive, formatCompact, formatPct, formatPrice, formatRr, formatTime, n, esc } from './format.js';
 
+export const HELP = {
+  bias: {
+    title: 'الاتفاق المرجح',
+    body: 'رقم من -100 إلى +100 يلخص اتفاق العوامل. 72 بالمئة منه فني من الشموع، و28 بالمئة سياق مثل التمويل والجلسة. ليس احتمال ربح ولا نسبة نجاح.',
+  },
+  plan: {
+    title: 'خطة الصفقة',
+    body: 'تظهر شراء أو بيع فقط إذا اتفقت الأطر الزمنية بشروط محافظة. وإلا ترى «لا صفقة الآن» وما الذي تنتظره. الدخول والمنطقة والوقف والأهداف محسوبة من الشموع الحية، والدرجة A أو B أو C قوة الاتفاق لا ضماناً.',
+  },
+  rsi: {
+    title: 'RSI',
+    body: 'قوة الزخم لآخر 14 شمعة. فوق 70 شراء ممتد، وتحت 30 بيع ممتد. بين 55 و68 يُحسب صعوداً صحياً، وبين 32 و45 هبوطاً صحياً.',
+  },
+  atr: {
+    title: 'ATR',
+    body: 'متوسط المدى الحقيقي لآخر 14 شمعة. يقيس التذبذب، ويُستخدم لتبعيد الوقف حتى لا يضربه الضجيج العادي.',
+  },
+  session: {
+    title: 'الجلسة',
+    body: 'اليوم مقسوم بتوقيت UTC: آسيا، لندن، تداخل لندن مع نيويورك، ثم نيويورك. التداخل عادة الأعلى سيولة للذهب. متوسط هذه الساعة محسوب من الشموع نفسها، ويُذكر حجم العينة.',
+  },
+  vwap: {
+    title: 'متوسط الجلسة وملف الحجم',
+    body: 'VWAP هو متوسط السعر مرجحاً بالحجم منذ بداية الجلسة أو اليوم. نقطة التحكم هي السعر الأكثر تداولاً، ونطاق القيمة يضم نحو 70 بالمئة من الحجم. فوق النقطة يميل المشترون، وتحتها البائعون.',
+  },
+  funding: {
+    title: 'التمويل والفائدة المفتوحة',
+    body: 'التمويل الموجب يعني أن المشترين في العقود يدفعون للبائعين، وغالباً علامة ازدحام. الفائدة المفتوحة هي حجم العقود القائمة. نعرض المصدر، وإذا تعذر بينانس نذكر OKX أو نترك الخانة فارغة بلا رقم مخترع.',
+  },
+  fng: {
+    title: 'الخوف والطمع',
+    body: 'مؤشر عام لسوق الكريبتو من 0 إلى 100. الخوف الشديد يُحسب مساندة عكسية خفيفة فقط، ولا يصنع صفقة وحده. لا يدخل في درجة الذهب.',
+  },
+  ema: {
+    title: 'المتوسطات',
+    body: 'EMA20 سريع، وEMA50 وسط، وEMA200 بطيء. الاصطفاف الصاعد هو السعر فوق 20 وفوق 50 وفوق 200. تُبذر بمتوسط بسيط ثم تُكمَّل أسياً.',
+  },
+};
+
+function helpBtn(id) {
+  return `<button type="button" class="info" data-help="${id}" aria-label="شرح">ⓘ</button>`;
+}
+
+export function openHelp(id) {
+  const item = HELP[id];
+  if (!item) return;
+  document.getElementById('help-title').textContent = item.title;
+  document.getElementById('help-body').textContent = item.body;
+  document.getElementById('help').hidden = false;
+}
+
+export function paintOhlc(bar, tick) {
+  const el = document.getElementById('ohlc');
+  if (!el) return;
+  if (!bar || ![bar.open, bar.high, bar.low, bar.close].every(Number.isFinite)) {
+    el.textContent = '';
+    return;
+  }
+  const p = (v) => formatPrice(v, tick);
+  el.innerHTML = `O ${n(p(bar.open))}  H ${n(p(bar.high))}  L ${n(p(bar.low))}  C ${n(p(bar.close))}`;
+}
+
 const NAV = [
   ['analysis', 'تحليل', 'candles'],
   ['scan', 'ماسح', 'scan'],
@@ -166,16 +228,16 @@ export function paintAnalysis(state) {
     return;
   }
   const tick = state.filters?.tick;
-  const tech = a.tech == null ? '—' : n(`${Math.round(a.tech * 100)}`);
+  const tech = a.tech == null ? 'غير متاح' : n(`${Math.round(a.tech * 100)}`);
   const cscore = a.context.score == null ? 'غير متاح' : n(`${Math.round(a.context.score * 100)}`);
   const chips = a.context.parts.map((p) => chip(p.value, p.label)).join('');
   rail.innerHTML = `
     <article class="card">
-      <p class="eyebrow">الاتفاق المرجح</p>
+      <p class="eyebrow">الاتفاق المرجح ${helpBtn('bias')}</p>
       <div class="gauge-wrap">
         ${gauge(a.overall)}
         <div>
-          <p class="reason">72% فني و28% سياق. هذا اتفاق عوامل، وليس احتمال ربح.</p>
+          <p class="reason">${n('72%')} فني و${n('28%')} سياق. هذا اتفاق عوامل، وليس احتمال ربح.</p>
           <p class="score-split">الفني ${tech} · السياق ${cscore}</p>
           <div class="chips">${chips}</div>
         </div>
@@ -198,7 +260,7 @@ function planCard(plan, state) {
     </div>`).join('');
   if (!plan.ok) {
     return `<article class="card ticket flat">
-      <p class="eyebrow">خطة الصفقة</p>
+      <p class="eyebrow">خطة الصفقة ${helpBtn('plan')}</p>
       <h2 class="status-hero wait">لا صفقة الآن</h2>
       <p class="reason">${esc(plan.reason || '')}</p>
       <p class="reason">${esc(plan.wait || '')}</p>
@@ -215,7 +277,7 @@ function planCard(plan, state) {
   return `<article class="card ticket ${plan.side}">
     <div class="row">
       <div>
-        <p class="eyebrow">خطة الصفقة</p>
+        <p class="eyebrow">خطة الصفقة ${helpBtn('plan')}</p>
         <h2 class="status-hero ${plan.side === 'long' ? 'go' : 'stop'}">${esc(plan.sideLabel)}</h2>
       </div>
       <div class="grade ${esc(plan.grade)}">${esc(plan.grade)}</div>
@@ -246,7 +308,7 @@ function tfCard(tf, view, tick) {
   const f = view.factors;
   return `<article class="card tf">
     <h3>${TF_AR[tf]} <span class="biasword ${cls}">${word}</span></h3>
-    <p class="meta">RSI ${n(view.rsi == null ? '—' : view.rsi.toFixed(1))} · ATR ${n(formatPrice(view.atr, tick))}</p>
+    <p class="meta">RSI ${helpBtn('rsi')} ${n(view.rsi == null ? 'غير متاح' : view.rsi.toFixed(1))} · ATR ${helpBtn('atr')} ${n(Number.isFinite(view.atr) ? formatPrice(view.atr, tick) : 'غير متاح')}</p>
     <p class="meta">${esc(view.bbText)} · ${esc(view.structure.text)}</p>
     <details>
       <summary>تفاصيل العوامل</summary>
@@ -292,14 +354,14 @@ function contextCards(state) {
     : 'مؤشر الخوف والطمع غير متاح الآن.';
   const taker = c.spotTaker != null ? `شراء الآخذ على آخر شمعة ساعية مغلقة: ${n((c.spotTaker * 100).toFixed(1) + '%')} من الحجم الفوري.` : '';
   return `
-    <article class="card"><p class="eyebrow">الجلسة</p><strong>${esc(session.name)}</strong>
+    <article class="card"><p class="eyebrow">الجلسة ${helpBtn('session')}</p><strong>${esc(session.name)}</strong>
       <div class="sess" aria-hidden="true"><i class="asia"></i><i class="lon"></i><i class="ov"></i><i class="ny"></i><i class="late"></i><b class="now-pin" style="inset-inline-start:${pin}%"></b></div>
       <p class="meta">سيولة ${esc(session.liquidity)}. ${hour}</p>
       <p class="sess-key"><span>آسيا</span><span>لندن</span><span>التداخل</span><span>نيويورك</span></p>
     </article>
-    <article class="card"><p class="eyebrow">VWAP وملف الحجم</p><p class="meta">${vwap}</p><p class="meta">${profile}</p><p class="kind">من شموع 15 دقيقة الحقيقية، لا من نموذج جاهز.</p></article>
-    <article class="card"><p class="eyebrow">العقود والتدفق</p><p class="meta">${deriv}</p><p class="meta">${taker}</p></article>
-    <article class="card"><p class="eyebrow">الخوف والطمع</p><p class="meta">${fng}</p><p class="kind">alternative.me</p></article>`;
+    <article class="card"><p class="eyebrow">VWAP وملف الحجم ${helpBtn('vwap')}</p><p class="meta">${vwap}</p><p class="meta">${profile}</p><p class="kind">من شموع 15 دقيقة الحقيقية، لا من نموذج جاهز.</p></article>
+    <article class="card"><p class="eyebrow">العقود والتدفق ${helpBtn('funding')}</p><p class="meta">${deriv}</p><p class="meta">${taker}</p></article>
+    <article class="card"><p class="eyebrow">الخوف والطمع ${helpBtn('fng')}</p><p class="meta">${fng}</p><p class="kind">alternative.me</p></article>`;
 }
 
 export function paintLegend(state) {
@@ -308,7 +370,7 @@ export function paintLegend(state) {
   const tick = state.filters?.tick;
   const el = document.getElementById('legend');
   if (!view) { el.innerHTML = ''; return; }
-  const bit = (cls, name, val) => `<span><i class="${cls}"></i>${name} ${n(val == null ? '—' : formatPrice(val, tick))}</span>`;
+  const bit = (cls, name, val) => `<span><i class="${cls}"></i>${name} ${n(val == null ? 'غير متاح' : formatPrice(val, tick))}</span>`;
   el.innerHTML = bit('swatch-20', 'EMA20', view.ema20) + bit('swatch-50', 'EMA50', view.ema50) + bit('swatch-200', 'EMA200', view.ema200);
 }
 
@@ -355,7 +417,7 @@ export function paintScan(scan) {
       <div class="hit-top"><b class="num">${esc(h.symbol.replace('USDT', '/USDT'))}</b><span class="num ${h.changePct >= 0 ? 'chg up' : 'chg down'}">${esc(formatPct(h.changePct))}</span></div>
       <div class="num" style="font-size:20px;font-weight:650">${esc(formatAdaptive(h.price))}</div>
       <div class="tags">${tags}</div>
-      <p class="meta">RSI ${n(h.rsi == null ? '—' : h.rsi.toFixed(1))} · حجم ${n(formatCompact(h.quoteVolume))}</p>
+      <p class="meta">RSI ${n(h.rsi == null ? 'غير متاح' : h.rsi.toFixed(1))} · حجم ${n(formatCompact(h.quoteVolume))}</p>
       ${pax}
       <div class="btn-row" style="margin-top:8px">
         <button class="btn-primary" type="button" data-action="open-symbol" data-symbol="${esc(h.symbol)}">الرسم</button>
@@ -580,6 +642,7 @@ export function ensureAlerts() {
       <button class="btn-primary" type="button" data-action="add-alert">أضف</button>
       <button class="btn-ghost" type="button" data-action="alert-plan">من الخطة</button>
     </div>
+    <p id="alert-error" class="form-error"></p>
     <div id="alert-list"></div>`;
 }
 

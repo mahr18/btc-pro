@@ -6,7 +6,7 @@ export function esc(s) {
 
 export function n(text) {
   if (text == null || text === '') return '';
-  return `<span class="num" lang="en" dir="ltr">${esc(text)}</span>`;
+  return `<bdi class="num" lang="en" dir="ltr">${esc(text)}</bdi>`;
 }
 
 export function tickDecimals(tick) {

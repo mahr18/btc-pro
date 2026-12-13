@@ -28,8 +28,8 @@ function num(v) {
 
 async function binanceFutures(symbol) {
   const { getFapi } = await import('./api.js');
-  const [prem, oi, hist, gls, top, taker] = await Promise.all([
-    getFapi(`/fapi/v1/premiumIndex?symbol=${symbol}`),
+  const prem = await getFapi(`/fapi/v1/premiumIndex?symbol=${symbol}`);
+  const [oi, hist, gls, top, taker] = await Promise.all([
     getFapi(`/fapi/v1/openInterest?symbol=${symbol}`),
     getFapi(`/futures/data/openInterestHist?symbol=${symbol}&period=1h&limit=24`).catch(() => null),
     getFapi(`/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=1h&limit=1`).catch(() => null),

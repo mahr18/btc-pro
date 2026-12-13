@@ -163,6 +163,20 @@ img { max-width: 100%; }
 .quote-top, .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .pair { color: var(--muted); font-size: 13px; }
 .conn { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.icon-btn, .info {
+  border: 0; background: rgba(255,255,255,0.04); color: var(--gold-2);
+  width: 32px; height: 32px; border-radius: 10px; font-size: 16px;
+}
+.info { width: 22px; height: 22px; font-size: 12px; padding: 0; margin-inline-start: 4px; vertical-align: middle; }
+.icon-btn:active, .info:active, .mkt:active, .tabbar button:active { transform: scale(0.96); }
+.ohlc {
+  display: flex; gap: 10px; flex-wrap: wrap; direction: ltr;
+  padding: 6px 8px 0; color: var(--muted); font-size: 12px;
+}
+.form-error { color: #ffd0d5; font-size: 13px; min-height: 1.2em; margin: 8px 0 0; }
+.help-sheet { z-index: 36; }
+.help-sheet h2 { margin: 8px 0; font-size: 20px; }
+.help-sheet p { color: var(--muted); margin: 0 0 14px; }
 .dot {
   width: 8px; height: 8px; border-radius: 99px; background: var(--faint);
 }

@@ -1,5 +1,5 @@
-const SPOT_HOSTS = ['https://api.binance.com', 'https://data-api.binance.vision'];
-const FAPI_HOSTS = ['https://fapi.binance.com', 'https://fapi1.binance.com', 'https://fapi2.binance.com'];
+const SPOT_HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com'];
+const FAPI_HOSTS = ['https://fapi.binance.com'];
 
 export function parseKline(k) {
   return {
@@ -151,8 +151,8 @@ export function hostLabel(hosts) {
 }
 
 const WS_HOSTS = [
-  (streams) => `wss://stream.binance.com:9443/stream?streams=${streams}`,
   (streams) => `wss://data-stream.binance.vision/stream?streams=${streams}`,
+  (streams) => `wss://stream.binance.com:9443/stream?streams=${streams}`,
 ];
 
 export function openStream(streams, handlers) {

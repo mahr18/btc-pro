@@ -1,6 +1,6 @@
 import { formatPrice } from './format.js';
 
-export function mountChart(el) {
+export function mountChart(el, hooks = {}) {
   const LW = window.LightweightCharts;
   if (!LW) throw new Error('chart library missing');
   const chart = LW.createChart(el, {
@@ -58,6 +58,10 @@ export function mountChart(el) {
     chart.applyOptions({ width: el.clientWidth, height: el.clientHeight });
   });
   ro.observe(el);
+  chart.subscribeCrosshairMove((param) => {
+    const bar = param?.seriesData?.get(series);
+    hooks.onCrosshair?.(bar && Number.isFinite(bar.open) ? bar : null);
+  });
 
   function lineData(candles, seriesValues) {
     const out = [];
@@ -114,6 +118,40 @@ export function mountChart(el) {
           priceFormatter: (p) => formatPrice(p, tick),
         },
       });
+    },
+    upsert(candle) {
+      if (!candle || !Number.isFinite(candle.open) || !Number.isFinite(candle.close)) return;
+      const time = Math.floor(candle.time / 1000);
+      const bar = {
+        time,
+        open: candle.open,
+        high: candle.high,
+        low: candle.low,
+        close: candle.close,
+      };
+      const last = cache[cache.length - 1];
+      const lastTime = last ? Math.floor(last.time / 1000) : 0;
+      if (last && lastTime === time) {
+        Object.assign(last, candle);
+        series.update(bar);
+        if (Number.isFinite(candle.volume)) {
+          volume.update({
+            time,
+            value: candle.volume,
+            color: candle.close >= candle.open ? 'rgba(31,191,122,0.45)' : 'rgba(240,69,90,0.4)',
+          });
+        }
+      } else if (!last || time > lastTime) {
+        cache.push({ ...candle, time: candle.time });
+        series.update(bar);
+        if (Number.isFinite(candle.volume)) {
+          volume.update({
+            time,
+            value: candle.volume,
+            color: candle.close >= candle.open ? 'rgba(31,191,122,0.45)' : 'rgba(240,69,90,0.4)',
+          });
+        }
+      }
     },
     follow(price, eventTime) {
       if (!cache.length || !Number.isFinite(price)) return;
