@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080d">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="رصد">
+  <title>رصد — تحليل الذهب والعملات</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="boot" class="boot">
+    <div class="boot-card">
+      <div class="mark" id="boot-mark"></div>
+      <h1>رصد</h1>
+      <p id="boot-text">يتصل ببيانات السوق</p>
+      <div class="boot-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="mark" id="side-mark"></div>
+        <div><strong>رصد</strong><small>RASD</small></div>
+      </div>
+      <nav id="sidenav"></nav>
+      <p class="side-note">تحليل تعليمي من أسعار حقيقية. ليس نصيحة مالية ولا ضمان نتيجة.</p>
+    </aside>
+    <div class="main" id="main">
+      <header class="top">
+        <div class="switcher" id="switcher"></div>
+        <div class="mini" id="mini" hidden>
+          <strong id="mini-name"></strong>
+          <span id="mini-px" class="num px"></span>
+          <span id="mini-chg" class="num chg"></span>
+        </div>
+      </header>
+      <div id="banner"></div>
+      <section id="view-analysis">
+        <div class="layout">
+          <div>
+            <article class="card quote" id="quote">
+              <div class="quote-top">
+                <div>
+                  <p class="eyebrow" id="market-label">جارٍ التحميل</p>
+                  <div class="pair num" id="pair-label"></div>
+                </div>
+                <div class="conn"><span class="dot" id="dot"></span><span id="conn-label">يتصل</span></div>
+              </div>
+              <div class="quote-top" style="align-items:flex-end">
+                <div id="px" class="px num skel-text"></div>
+                <div id="chg" class="chg num"></div>
+              </div>
+              <div class="stats">
+                <div><span>أعلى 24س</span><b id="hi" class="num skel-text"></b></div>
+                <div><span>أدنى 24س</span><b id="lo" class="num skel-text"></b></div>
+                <div><span>حجم 24س</span><b id="vol" class="num skel-text"></b></div>
+              </div>
+              <div id="gold-strip" class="gold-strip" hidden></div>
+              <div class="foot"><span id="updated"></span><span id="source"></span></div>
+            </article>
+            <article class="card chart-card">
+              <div class="seg" id="tfbar">
+                <button type="button" data-tf="15m">15د</button>
+                <button type="button" data-tf="1h" aria-pressed="true">1س</button>
+                <button type="button" data-tf="4h">4س</button>
+                <button type="button" data-tf="1d">1ي</button>
+              </div>
+              <div id="chart"></div>
+              <div class="legend" id="legend"></div>
+            </article>
+          </div>
+          <div id="rail">
+            <div class="card skel-block"></div>
+            <div class="card skel-block"></div>
+          </div>
+        </div>
+        <div id="tfs" class="tf-grid"></div>
+        <div id="context" class="context-grid"></div>
+      </section>
+      <section id="view-scan" hidden></section>
+      <section id="view-entry" hidden></section>
+      <section id="view-exit" hidden></section>
+      <section id="view-time" hidden></section>
+      <section id="view-risk" hidden></section>
+      <section id="view-alerts" hidden></section>
+      <section id="view-news" hidden></section>
+      <section id="view-about" hidden></section>
+    </div>
+    <nav class="tabbar" id="tabbar"></nav>
+    <div id="sheet" class="sheet" hidden></div>
+  </div>
+  <div id="toasts"></div>
+  <script src="vendor/lightweight-charts.standalone.production.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

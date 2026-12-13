@@ -1,0 +1,11 @@
+This project adapts ideas from day-trader-skill by Jake Schincariol.
+Copyright (c) 2026 Jake Schincariol
+Released under the MIT License: https://github.com/jakeschincariol/day-trader-skill
+
+The candlestick chart uses TradingView Lightweight Charts v4.2.3.
+Copyright (c) 2025 TradingView, Inc.
+Licensed under the Apache License, Version 2.0.
+
+Market data is fetched live from public Binance endpoints, api.gold-api.com,
+OKX public derivatives endpoints when Binance futures is unreachable, and
+alternative.me. Headlines come from CoinDesk via rss2json.
