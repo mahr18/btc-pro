@@ -73,7 +73,12 @@ img { max-width: 100%; }
     var(--bg);
   transition: opacity 0.35s ease;
 }
-.boot.hide { opacity: 0; pointer-events: none; }
+.boot.hide {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+}
 .boot-card { text-align: center; width: min(280px, 80vw); }
 .mark {
   width: 72px;

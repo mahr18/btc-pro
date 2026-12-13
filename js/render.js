@@ -163,8 +163,10 @@ export function paintQuote(state) {
     if (state.gold?.price) {
       const spread = t.last - state.gold.price;
       goldEl.innerHTML = `الرسم والسعر الحي هنا لـ <b>PAXG</b>، رمز ذهب على بينانس، وليس سبوت وسيطك. سبوت XAUUSD ${n(formatPrice(state.gold.price, 0.01))} والفرق (PAXG − سبوت) ${n(formatPrice(spread, 0.01))}.`;
-    } else {
+    } else if (state.goldStatus === 'down') {
       goldEl.textContent = 'سبوت XAUUSD غير متاح الآن. المعروض هو PAXG فقط، دون فرق مخترع.';
+    } else {
+      goldEl.textContent = 'نجلب سبوت XAUUSD للمقارنة مع PAXG…';
     }
   } else goldEl.hidden = true;
   const miniName = document.getElementById('mini-name');

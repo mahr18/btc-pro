@@ -32,6 +32,7 @@ const state = {
   derivatives: null,
   fng: null,
   gold: null,
+  goldStatus: 'idle',
   ws: 'connecting',
   updatedAt: 0,
   error: null,
@@ -82,7 +83,10 @@ function uid() {
 }
 
 function hideBoot() {
-  document.getElementById('boot')?.classList.add('hide');
+  const boot = document.getElementById('boot');
+  if (!boot) return;
+  boot.classList.add('hide');
+  boot.setAttribute('aria-hidden', 'true');
 }
 
 function activePlan() {
@@ -220,7 +224,12 @@ async function extras(token) {
   if (token !== gen) return;
   state.derivatives = der;
   state.fng = fng;
-  if (m.kind === 'gold') state.gold = gold || null;
+  if (m.kind === 'gold') {
+    if (gold) {
+      state.gold = gold;
+      state.goldStatus = 'ok';
+    } else state.goldStatus = state.gold ? 'ok' : 'down';
+  }
   recompute();
   syncChart();
 }
@@ -241,6 +250,7 @@ async function load(quiet) {
   const m = market();
   const token = ++gen;
   state.market = m;
+  if (m.kind === 'gold' && !state.gold) state.goldStatus = 'loading';
   const cached = recallBook(m.binance);
   if (!quiet && cached) {
     applyCached(cached);
@@ -676,21 +686,27 @@ async function fetchNews() {
 }
 
 async function refreshGold() {
-  if (market().kind !== 'gold') return;
+  const watching = market().kind === 'gold' || state.alerts.some((alert) => alert.basis === 'spot' && !alert.triggeredAt);
+  if (!watching) return;
   try {
     const gold = await loadGoldSpot();
     state.gold = gold;
+    state.goldStatus = 'ok';
+    let hitOne = false;
     for (const alert of state.alerts) {
       if (alert.basis !== 'spot' || alert.triggeredAt) continue;
       const hit = alert.op === 'above' ? gold.price >= alert.price : gold.price <= alert.price;
       if (!hit) continue;
       alert.triggeredAt = Date.now();
+      hitOne = true;
       notify('تنبيه السبوت', `XAUUSD ${alert.op === 'above' ? 'عند أو فوق' : 'عند أو تحت'} ${alert.price}`, { sound: true });
-      saveAlerts(state.alerts);
     }
-    recompute();
+    if (hitOne) saveAlerts(state.alerts);
+    if (market().kind === 'gold') recompute();
+    else if (hitOne) paintAlerts(state);
   } catch {
-    /* keep the last real spot, or none */
+    if (!state.gold) state.goldStatus = 'down';
+    if (market().kind === 'gold') recompute();
   }
 }
 
